@@ -974,6 +974,9 @@ struct llama_model {
     int64_t t_load_us  = 0;
     int64_t t_start_us = 0;
 
+    // the file holds only the NextN/MTP layers: usable by an MTP context only
+    bool mtp_only = false;
+
     explicit llama_model(const llama_model_params & params);
     virtual ~llama_model();
 
@@ -1082,7 +1085,7 @@ struct llama_model_base : public llama_model {
         int trunk; // TENSOR_NOT_REQUIRED when the file holds only the NextN layers
         int mtp;   // TENSOR_NOT_REQUIRED when the file holds only the trunk, TENSOR_SKIP when MTP is not loaded
     };
-    nextn_flags_t nextn_flags(llama_model_loader & ml, llm_tensor trunk_probe = LLM_TENSOR_ATTN_NORM) const;
+    nextn_flags_t nextn_flags(llama_model_loader & ml, llm_tensor trunk_probe = LLM_TENSOR_ATTN_NORM);
 
     // helper: read the prism.hadamard metadata and record which weights are folded
     void load_hparams_hadamard(llama_model_loader & ml);
