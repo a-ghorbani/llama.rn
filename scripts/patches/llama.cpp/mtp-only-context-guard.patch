@@ -60,3 +60,14 @@ returns NULL with an error instead. An MTP context on the same file is unchanged
      if (params.n_batch == 0 && params.n_ubatch == 0) {
          LLAMA_LOG_ERROR("%s: n_batch and n_ubatch cannot both be zero\n", __func__);
          return nullptr;
+--- a/src/models/xing4-0.cpp
++++ b/src/models/xing4-0.cpp
+@@ -82,7 +82,7 @@
+     const int64_t xing4_0_hc_dim      = hparams.dsv4_hc_mult * n_embd;
+     const int64_t xing4_0_hc_mix_dim  = (2 + hparams.dsv4_hc_mult) * hparams.dsv4_hc_mult;
+ 
+-    const bool mtp_only = (hparams.n_layer_nextn > 0) && (ml.get_weight("blk.0.attn_norm.weight") == nullptr);
++    mtp_only = (hparams.n_layer_nextn > 0) && (ml.get_weight("blk.0.attn_norm.weight") == nullptr);
+     const std::string mtp_probe = "blk." + std::to_string(n_layer) + ".nextn.eh_proj.weight";
+     const bool trunk_only = (hparams.n_layer_nextn > 0) && (ml.get_weight(mtp_probe.c_str()) == nullptr);
+     const int trunk_flags = mtp_only  ? TENSOR_NOT_REQUIRED : 0;
