@@ -4120,7 +4120,7 @@ void llama_model_base::create_tensor_qkv(llama_layer & layer, int bid,
     }
 }
 
-llama_model_base::nextn_flags_t llama_model_base::nextn_flags(llama_model_loader & ml, llm_tensor trunk_probe) const {
+llama_model_base::nextn_flags_t llama_model_base::nextn_flags(llama_model_loader & ml, llm_tensor trunk_probe) {
     int trunk = 0;
     int mtp   = 0;
 
@@ -4128,6 +4128,7 @@ llama_model_base::nextn_flags_t llama_model_base::nextn_flags(llama_model_loader
     if (hparams.n_layer_nextn > 0) {
         if (ml.get_weight(tn(trunk_probe, "weight", 0).str().c_str()) == nullptr) {
             trunk = TENSOR_NOT_REQUIRED;
+            mtp_only = true;
         }
         if (ml.get_weight(tn(LLM_TENSOR_NEXTN_EH_PROJ, "weight", hparams.n_layer()).str().c_str()) == nullptr) {
             mtp = TENSOR_NOT_REQUIRED;

@@ -1,0 +1,73 @@
+Refuse a non-MTP context on a GGUF that holds only the NextN/MTP layers.
+
+MTP draft files (ggml-org `mtp-<target>.gguf`) keep the target's arch and
+nextn_predict_layers but have no trunk. nextn_flags() then makes every trunk
+tensor optional, the model loads with NULL weights, and a DEFAULT context
+dereferences them while building the graph (qwen35: ggml_mul_mat in
+build_qkvz; qwen4exp: ggml_mul in build_hc_mix). llama_init_from_model now
+returns NULL with an error instead. An MTP context on the same file is unchanged.
+--- a/src/llama-model.h
++++ b/src/llama-model.h
+@@ -974,6 +974,9 @@
+     int64_t t_load_us  = 0;
+     int64_t t_start_us = 0;
+ 
++    // the file holds only the NextN/MTP layers: usable by an MTP context only
++    bool mtp_only = false;
++
+     explicit llama_model(const llama_model_params & params);
+     virtual ~llama_model();
+ 
+@@ -1082,7 +1085,7 @@
+         int trunk; // TENSOR_NOT_REQUIRED when the file holds only the NextN layers
+         int mtp;   // TENSOR_NOT_REQUIRED when the file holds only the trunk, TENSOR_SKIP when MTP is not loaded
+     };
+-    nextn_flags_t nextn_flags(llama_model_loader & ml, llm_tensor trunk_probe = LLM_TENSOR_ATTN_NORM) const;
++    nextn_flags_t nextn_flags(llama_model_loader & ml, llm_tensor trunk_probe = LLM_TENSOR_ATTN_NORM);
+ 
+     // helper: read the prism.hadamard metadata and record which weights are folded
+     void load_hparams_hadamard(llama_model_loader & ml);
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -4107,7 +4107,7 @@
+     }
+ }
+ 
+-llama_model_base::nextn_flags_t llama_model_base::nextn_flags(llama_model_loader & ml, llm_tensor trunk_probe) const {
++llama_model_base::nextn_flags_t llama_model_base::nextn_flags(llama_model_loader & ml, llm_tensor trunk_probe) {
+     int trunk = 0;
+     int mtp   = 0;
+ 
+@@ -4115,6 +4115,7 @@
+     if (hparams.n_layer_nextn > 0) {
+         if (ml.get_weight(tn(trunk_probe, "weight", 0).str().c_str()) == nullptr) {
+             trunk = TENSOR_NOT_REQUIRED;
++            mtp_only = true;
+         }
+         if (ml.get_weight(tn(LLM_TENSOR_NEXTN_EH_PROJ, "weight", hparams.n_layer()).str().c_str()) == nullptr) {
+             mtp = TENSOR_NOT_REQUIRED;
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -4470,6 +4470,11 @@
+         return nullptr;
+     }
+ 
++    if (model->mtp_only && params.ctx_type != LLAMA_CONTEXT_TYPE_MTP) {
++        LLAMA_LOG_ERROR("%s: model holds only the MTP/NextN layers and can only be used as an MTP draft\n", __func__);
++        return nullptr;
++    }
++
+     if (params.n_batch == 0 && params.n_ubatch == 0) {
+         LLAMA_LOG_ERROR("%s: n_batch and n_ubatch cannot both be zero\n", __func__);
+         return nullptr;
+--- a/src/models/xing4-0.cpp
++++ b/src/models/xing4-0.cpp
+@@ -82,7 +82,7 @@
+     const int64_t xing4_0_hc_dim      = hparams.dsv4_hc_mult * n_embd;
+     const int64_t xing4_0_hc_mix_dim  = (2 + hparams.dsv4_hc_mult) * hparams.dsv4_hc_mult;
+ 
+-    const bool mtp_only = (hparams.n_layer_nextn > 0) && (ml.get_weight("blk.0.attn_norm.weight") == nullptr);
++    mtp_only = (hparams.n_layer_nextn > 0) && (ml.get_weight("blk.0.attn_norm.weight") == nullptr);
+     const std::string mtp_probe = "blk." + std::to_string(n_layer) + ".nextn.eh_proj.weight";
+     const bool trunk_only = (hparams.n_layer_nextn > 0) && (ml.get_weight(mtp_probe.c_str()) == nullptr);
+     const int trunk_flags = mtp_only  ? TENSOR_NOT_REQUIRED : 0;
