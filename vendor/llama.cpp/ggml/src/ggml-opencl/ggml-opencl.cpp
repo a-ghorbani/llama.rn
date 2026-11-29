@@ -38,6 +38,7 @@ typedef const void * (*get_adreno_bin_kernel_func_t)(
 
 #include <climits>
 #include <cstddef>
+#include <stdexcept>
 #include <cstdint>
 #include <fstream>
 #include <vector>
@@ -13212,6 +13213,13 @@ static enum ggml_status ggml_backend_opencl_buffer_init_tensor(ggml_backend_buff
     return GGML_STATUS_SUCCESS;
 }
 
+[[noreturn]] static void ggml_cl_temp_upload_buffer_failed(const char * tensor_name, size_t nbytes, cl_int err) {
+    char msg[256];
+    snprintf(msg, sizeof(msg), "ggml_opencl: out of device memory uploading %s (%.1f MiB, err %d)",
+             tensor_name ? tensor_name : "tensor", nbytes / 1024.0 / 1024.0, err);
+    throw std::runtime_error(msg);
+}
+
 // Allocate a temporary upload buffer of `nbytes` and populate it with `data`
 // from host. On Adreno X1-85 the device-only pool intermittently fails to
 // allocate at hundreds of MB once model weights fragment the heap (observed
@@ -13225,8 +13233,8 @@ static enum ggml_status ggml_backend_opencl_buffer_init_tensor(ggml_backend_buff
 //      driver triggers an internal copy because arbitrary host pages aren't
 //      guaranteed mappable/coherent, AND it draws from the same exhausted
 //      device pool — so it doesn't solve the problem.)
-// Returns the ready-to-read buffer (caller must clReleaseMemObject) or NULL
-// if all three strategies fail. The buffer is opaque to the caller — it can
+// Returns the ready-to-read buffer (caller must clReleaseMemObject), or throws
+// if all three strategies fail. The buffer is opaque to the caller - it can
 // be passed as a kernel argument like any normal cl_mem.
 static cl_mem ggml_cl_create_temp_upload_buffer(
     cl_context context, cl_command_queue queue,
@@ -13250,19 +13258,19 @@ static cl_mem ggml_cl_create_temp_upload_buffer(
         CL_MEM_READ_ONLY | CL_MEM_ALLOC_HOST_PTR | CL_MEM_HOST_WRITE_ONLY,
         nbytes, NULL, &err);
     if (err != CL_SUCCESS) {
-        return NULL;
+        ggml_cl_temp_upload_buffer_failed(tensor_name_for_log, nbytes, err);
     }
     void * mapped = clEnqueueMapBuffer(queue, buf, CL_TRUE,
         CL_MAP_WRITE_INVALIDATE_REGION, 0, nbytes, 0, NULL, NULL, &err);
     if (err != CL_SUCCESS) {
         clReleaseMemObject(buf);
-        return NULL;
+        ggml_cl_temp_upload_buffer_failed(tensor_name_for_log, nbytes, err);
     }
     memcpy(mapped, data, nbytes);
     const cl_int uerr = clEnqueueUnmapMemObject(queue, buf, mapped, 0, NULL, NULL);
     if (uerr != CL_SUCCESS) {
         clReleaseMemObject(buf);
-        return NULL;
+        ggml_cl_temp_upload_buffer_failed(tensor_name_for_log, nbytes, uerr);
     }
     if (tensor_name_for_log) {
         GGML_LOG_INFO("ggml_opencl: %s (%.1f MiB) — device alloc failed, using CL_MEM_ALLOC_HOST_PTR fallback\n",
