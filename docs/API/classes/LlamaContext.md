@@ -70,7 +70,7 @@
 
 #### Defined in
 
-[index.ts:743](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L743)
+[index.ts:743](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L743)
 
 ## Properties
 
@@ -80,7 +80,7 @@
 
 #### Defined in
 
-[index.ts:432](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L432)
+[index.ts:432](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L432)
 
 ___
 
@@ -90,7 +90,7 @@ ___
 
 #### Defined in
 
-[index.ts:428](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L428)
+[index.ts:428](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L428)
 
 ___
 
@@ -100,7 +100,7 @@ ___
 
 #### Defined in
 
-[index.ts:424](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L424)
+[index.ts:424](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L424)
 
 ___
 
@@ -110,7 +110,7 @@ ___
 
 #### Defined in
 
-[index.ts:422](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L422)
+[index.ts:422](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L422)
 
 ___
 
@@ -156,7 +156,7 @@ ___
 
 #### Defined in
 
-[index.ts:430](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L430)
+[index.ts:430](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L430)
 
 ___
 
@@ -182,7 +182,7 @@ Parallel processing namespace for non-blocking queue operations
 
 #### Defined in
 
-[index.ts:439](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L439)
+[index.ts:439](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L439)
 
 ___
 
@@ -192,7 +192,7 @@ ___
 
 #### Defined in
 
-[index.ts:426](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L426)
+[index.ts:426](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L426)
 
 ___
 
@@ -202,7 +202,7 @@ ___
 
 #### Defined in
 
-[index.ts:434](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L434)
+[index.ts:434](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L434)
 
 ## Methods
 
@@ -222,7 +222,7 @@ ___
 
 #### Defined in
 
-[index.ts:1104](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1104)
+[index.ts:1104](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1104)
 
 ___
 
@@ -245,7 +245,7 @@ ___
 
 #### Defined in
 
-[index.ts:1074](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1074)
+[index.ts:1074](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1074)
 
 ___
 
@@ -276,7 +276,7 @@ use recurrent state that cannot be partially removed - only fully cleared.
 
 #### Defined in
 
-[index.ts:1429](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1429)
+[index.ts:1429](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1429)
 
 ___
 
@@ -297,7 +297,7 @@ ___
 
 #### Defined in
 
-[index.ts:908](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L908)
+[index.ts:908](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L908)
 
 ___
 
@@ -325,7 +325,7 @@ voice's conditioning is computed here, once; `emotion` is not used.
 
 #### Defined in
 
-[index.ts:1337](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1337)
+[index.ts:1337](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1337)
 
 ___
 
@@ -361,7 +361,7 @@ model of a supported type, or if parallel mode is enabled (use
 
 #### Defined in
 
-[index.ts:1067](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1067)
+[index.ts:1067](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1067)
 
 ___
 
@@ -384,7 +384,7 @@ like `decodeAudioTokens`.
 
 #### Defined in
 
-[index.ts:1396](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1396)
+[index.ts:1396](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1396)
 
 ___
 
@@ -409,7 +409,7 @@ another voice decode with this one.
 
 #### Defined in
 
-[index.ts:1319](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1319)
+[index.ts:1319](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1319)
 
 ___
 
@@ -429,7 +429,7 @@ ___
 
 #### Defined in
 
-[index.ts:1024](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1024)
+[index.ts:1024](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1024)
 
 ___
 
@@ -450,7 +450,7 @@ ___
 
 #### Defined in
 
-[index.ts:1029](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1029)
+[index.ts:1029](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1029)
 
 ___
 
@@ -464,7 +464,7 @@ ___
 
 #### Defined in
 
-[index.ts:1407](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1407)
+[index.ts:1407](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1407)
 
 ___
 
@@ -519,7 +519,7 @@ Long text is the caller's to split: one request per piece.
 
 #### Defined in
 
-[index.ts:1249](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1249)
+[index.ts:1249](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1249)
 
 ___
 
@@ -552,7 +552,7 @@ ___
 
 #### Defined in
 
-[index.ts:787](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L787)
+[index.ts:787](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L787)
 
 ___
 
@@ -566,7 +566,7 @@ ___
 
 #### Defined in
 
-[index.ts:1117](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1117)
+[index.ts:1117](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1117)
 
 ___
 
@@ -580,7 +580,7 @@ ___
 
 #### Defined in
 
-[index.ts:1159](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1159)
+[index.ts:1159](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1159)
 
 ___
 
@@ -594,7 +594,7 @@ ___
 
 #### Defined in
 
-[index.ts:1213](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1213)
+[index.ts:1213](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1213)
 
 ___
 
@@ -620,7 +620,7 @@ Initialize multimodal support (vision/audio) with a projector model.
 
 #### Defined in
 
-[index.ts:1133](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1133)
+[index.ts:1133](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1133)
 
 ___
 
@@ -651,7 +651,7 @@ table in the README.
 
 #### Defined in
 
-[index.ts:1180](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1180)
+[index.ts:1180](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1180)
 
 ___
 
@@ -665,7 +665,7 @@ ___
 
 #### Defined in
 
-[index.ts:782](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L782)
+[index.ts:782](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L782)
 
 ___
 
@@ -679,7 +679,7 @@ ___
 
 #### Defined in
 
-[index.ts:778](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L778)
+[index.ts:778](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L778)
 
 ___
 
@@ -693,7 +693,7 @@ ___
 
 #### Defined in
 
-[index.ts:1154](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1154)
+[index.ts:1154](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1154)
 
 ___
 
@@ -707,7 +707,7 @@ ___
 
 #### Defined in
 
-[index.ts:1208](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1208)
+[index.ts:1208](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1208)
 
 ___
 
@@ -729,7 +729,7 @@ Speakers stored in a speaker file.
 
 #### Defined in
 
-[index.ts:1386](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1386)
+[index.ts:1386](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1386)
 
 ___
 
@@ -749,7 +749,7 @@ ___
 
 #### Defined in
 
-[index.ts:761](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L761)
+[index.ts:761](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L761)
 
 ___
 
@@ -776,7 +776,7 @@ refused.
 
 #### Defined in
 
-[index.ts:1375](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1375)
+[index.ts:1375](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1375)
 
 ___
 
@@ -790,7 +790,7 @@ ___
 
 #### Defined in
 
-[index.ts:1434](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1434)
+[index.ts:1434](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1434)
 
 ___
 
@@ -804,7 +804,7 @@ ___
 
 #### Defined in
 
-[index.ts:1167](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1167)
+[index.ts:1167](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1167)
 
 ___
 
@@ -818,7 +818,7 @@ ___
 
 #### Defined in
 
-[index.ts:1412](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1412)
+[index.ts:1412](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1412)
 
 ___
 
@@ -832,7 +832,7 @@ ___
 
 #### Defined in
 
-[index.ts:1112](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1112)
+[index.ts:1112](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1112)
 
 ___
 
@@ -854,7 +854,7 @@ ___
 
 #### Defined in
 
-[index.ts:1040](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1040)
+[index.ts:1040](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1040)
 
 ___
 
@@ -876,7 +876,7 @@ ___
 
 #### Defined in
 
-[index.ts:768](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L768)
+[index.ts:768](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L768)
 
 ___
 
@@ -904,7 +904,7 @@ voice is identical.
 
 #### Defined in
 
-[index.ts:1359](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1359)
+[index.ts:1359](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1359)
 
 ___
 
@@ -918,7 +918,7 @@ ___
 
 #### Defined in
 
-[index.ts:1007](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1007)
+[index.ts:1007](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1007)
 
 ___
 
@@ -940,4 +940,4 @@ ___
 
 #### Defined in
 
-[index.ts:1012](https://github.com/mybigday/llama.rn/blob/de535787/src/index.ts#L1012)
+[index.ts:1012](https://github.com/mybigday/llama.rn/blob/7bc8cbc0/src/index.ts#L1012)

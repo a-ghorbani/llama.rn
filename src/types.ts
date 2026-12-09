@@ -134,10 +134,8 @@ export type NativeContextParams = {
   use_mmap?: boolean
 
   /**
-   * Read tensors llama.cpp marks lazy (e.g. Gemma 4 per-layer embeddings) from
-   * the file on demand instead of loading them. `on` = always for marked tensors,
-   * `auto` = llama.cpp default (only marked tensors larger than 4 GiB), `off` = never.
-   * Works with `use_mmap: false`. Default: 'auto'
+   * Read tensors llama.cpp marks lazy (e.g. Gemma 4 per-layer embeddings) from the file on demand.
+   * 'auto' (llama.cpp default) does it only for tensors over 4 GiB. Default: 'auto'
    */
   lazy_mode?: 'on' | 'auto' | 'off'
   vocab_only?: boolean
