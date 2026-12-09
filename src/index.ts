@@ -1644,6 +1644,16 @@ export async function initLlama(
     delete nativeRest.cache_type_v
   }
 
+  if (
+    nativeRest.lazy_mode !== undefined &&
+    !['on', 'auto', 'off'].includes(nativeRest.lazy_mode)
+  ) {
+    console.warn(
+      `[RNLlama] initLlama: Invalid lazy_mode: ${nativeRest.lazy_mode}, falling back to auto`,
+    )
+    delete nativeRest.lazy_mode
+  }
+
   let filteredDevs: Array<string> = []
   if (Array.isArray(devices)) {
     filteredDevs = [...devices]
