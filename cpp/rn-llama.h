@@ -239,7 +239,8 @@ struct llama_rn_context {
     // Multimodal fields and methods
     llama_rn_context_mtmd *mtmd_wrapper = nullptr;
     bool has_multimodal = false;
-    bool initMultimodal(const std::string &mmproj_path, bool use_gpu, int image_min_tokens = -1, int image_max_tokens = -1);
+    bool initMultimodal(const std::string &mmproj_path, bool use_gpu, int image_min_tokens = -1, int image_max_tokens = -1,
+                        enum llama_flash_attn_type flash_attn_type = LLAMA_FLASH_ATTN_TYPE_AUTO);
     bool isMultimodalEnabled() const;
     bool isMultimodalSupportVision() const;
     bool isMultimodalSupportAudio() const;

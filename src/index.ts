@@ -1131,17 +1131,22 @@ export class LlamaContext {
    * @param image_max_tokens - Maximum number of tokens for image input (for dynamic resolution models).
    *                           Lower values reduce memory usage and improve speed for high-resolution images.
    *                           Recommended: 256-512 for faster inference, up to 4096 for maximum detail.
+   * @param flash_attn_type - Flash attention for the projector (its image/audio encoders and audio generation).
+   *                          'auto' turns it off where the projector's device has no kernel for it, which can raise
+   *                          memory a lot (e.g. Gemma 3 on OpenCL); 'on' then runs just the attention on CPU. Default: 'auto'
    */
   async initMultimodal({
     path,
     use_gpu: useGpu,
     image_min_tokens: imageMinTokens,
     image_max_tokens: imageMaxTokens,
+    flash_attn_type: flashAttnType,
   }: {
     path: string
     use_gpu?: boolean
     image_min_tokens?: number
     image_max_tokens?: number
+    flash_attn_type?: 'auto' | 'on' | 'off'
   }): Promise<boolean> {
     const { llamaInitMultimodal } = getJsi()
     if (path.startsWith('file://')) path = path.slice(7)
@@ -1150,6 +1155,7 @@ export class LlamaContext {
       use_gpu: useGpu ?? true,
       image_min_tokens: imageMinTokens,
       image_max_tokens: imageMaxTokens,
+      flash_attn_type: flashAttnType,
     })
   }
 

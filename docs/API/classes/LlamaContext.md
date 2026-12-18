@@ -609,6 +609,7 @@ Initialize multimodal support (vision/audio) with a projector model.
 | Name | Type |
 | :------ | :------ |
 | `«destructured»` | `Object` |
+| › `flash_attn_type?` | ``"on"`` \| ``"auto"`` \| ``"off"`` |
 | › `image_max_tokens?` | `number` |
 | › `image_min_tokens?` | `number` |
 | › `path` | `string` |

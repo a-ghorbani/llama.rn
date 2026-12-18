@@ -1951,7 +1951,8 @@ namespace rnllama_jsi {
                 return createPromiseTask(runtime, callInvoker, [contextId, opts]() -> PromiseResultGenerator {
                     auto ctx = getContextOrThrow(contextId);
                     ContextClaim claim(ctx);
-                    bool result = ctx->initMultimodal(opts.path, opts.use_gpu, opts.image_min_tokens, opts.image_max_tokens);
+                    bool result = ctx->initMultimodal(opts.path, opts.use_gpu, opts.image_min_tokens, opts.image_max_tokens,
+                                                      rnllama::flash_attn_type_from_str(opts.flash_attn_type));
                     return [result](jsi::Runtime& rt) { return jsi::Value(result); };
                 }, contextId);
             }

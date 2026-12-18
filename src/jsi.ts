@@ -110,6 +110,7 @@ declare global {
       use_gpu?: boolean
       image_min_tokens?: number
       image_max_tokens?: number
+      flash_attn_type?: 'auto' | 'on' | 'off'
     },
   ) => Promise<boolean>
   var llamaIsMultimodalEnabled: (contextId: number) => Promise<boolean>

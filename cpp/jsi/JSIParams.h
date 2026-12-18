@@ -46,8 +46,9 @@ namespace rnllama_jsi {
         bool use_gpu = true;
         int image_min_tokens = -1;
         int image_max_tokens = -1;
+        std::string flash_attn_type = "auto";
     };
-    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(MultimodalInitOptions, path, use_gpu, image_min_tokens, image_max_tokens)
+    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(MultimodalInitOptions, path, use_gpu, image_min_tokens, image_max_tokens, flash_attn_type)
 
     struct VocoderInitOptions {
         std::string path;
